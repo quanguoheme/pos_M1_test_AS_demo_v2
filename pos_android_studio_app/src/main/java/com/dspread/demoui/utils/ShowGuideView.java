@@ -13,7 +13,7 @@ import com.dspread.demoui.widget.SimpleComponent;
  */
 public class ShowGuideView {
     public void show(final Button button, final Activity context,String msg){
-        GuideBuilder builder = new GuideBuilder();
+       /* GuideBuilder builder = new GuideBuilder();
         builder.setTargetView(button)
                 .setAlpha(150)
                 .setHighTargetCorner(20)
@@ -32,7 +32,7 @@ public class ShowGuideView {
         builder.addComponent(simpleComponent);
         Guide guide = builder.createGuide();
         guide.show(context);
-        simpleComponent.setText(msg);
+        simpleComponent.setText(msg);*/
     }
 
 

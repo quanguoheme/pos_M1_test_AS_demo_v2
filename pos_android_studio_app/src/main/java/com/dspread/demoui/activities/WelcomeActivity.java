@@ -78,6 +78,10 @@ public class WelcomeActivity extends BaseActivity implements OnClickListener {
         print.setOnClickListener(this);
 //        mp600Print.setOnClickListener(this);
         bluetoothRelaPer();
+
+        intent = new Intent(this, MainActivity.class);
+        intent.putExtra("connect_type", 4);
+        startActivity(intent);
 //        try {
 //            boolean b = NetCheckHelper.checkNetworkAvailable(WelcomeActivity.this);
 //            if (b) {
@@ -145,6 +149,11 @@ public class WelcomeActivity extends BaseActivity implements OnClickListener {
     }
 
     public void bluetoothRelaPer() {
+
+        if(true)
+        {
+            return;
+        }
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
         if (adapter != null && !adapter.isEnabled()) {//if bluetooth is disabled, add one fix
             Intent enabler = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
