@@ -19,7 +19,7 @@ android {
     }
     compileSdk 33
     defaultConfig {
-        applicationId "com.dspread.demoui"
+        applicationId "com.dspread.demoui2"
         minSdkVersion 24
         targetSdkVersion 33
         versionCode 18

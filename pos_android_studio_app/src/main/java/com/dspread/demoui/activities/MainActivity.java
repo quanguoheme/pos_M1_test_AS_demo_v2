@@ -165,6 +165,7 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
     private Button btnUpdateSn2;
     private Button btnUpdateSn3;
     private Button btnUpdateFirmware;
+    private Button btnUpdateFirmware2;
     private String resetTmk;
     private Button btnPowerOnNFC, btnSendApduByNFC, btnPowerOffNFC;
    private Button powerOffIcc,readCard,writeCard,verificationCard,writeCard3;
@@ -311,6 +312,7 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
         btnUpdateSn2 = findViewById(R.id.btnUpdateSn2);
         btnUpdateSn3 = findViewById(R.id.btnUpdateSn3);
         btnUpdateFirmware = findViewById(R.id.btnUpdateFirmware);
+        btnUpdateFirmware2 = findViewById(R.id.btnUpdateFirmware2);
 
         btnPowerOnNFC = findViewById(R.id.btnPowerOnNFC);
         btnSendApduByNFC = findViewById(R.id.btnSendApduByNFC);
@@ -548,6 +550,7 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
         btnUpdateSn2.setOnClickListener(myOnClickListener);
         btnUpdateSn3.setOnClickListener(myOnClickListener);
         btnUpdateFirmware.setOnClickListener(myOnClickListener);
+        btnUpdateFirmware2.setOnClickListener(myOnClickListener);
 
     }
 
@@ -3451,8 +3454,11 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
 
 
             } else if (v == btnUpdateFirmware) {
-                updateTMK();
-//                updateFirmware();
+               // updateTMK();
+             updateFirmware();
+            } else if (v == btnUpdateFirmware2) {
+                // updateTMK();
+                updateFirmware2();
             }
         }
     }
@@ -3632,7 +3638,9 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
         if (ActivityCompat.checkSelfPermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_WRITE_EXTERNAL_STORAGE);
+            Log.d("dd1","not WRITE_EXTERNAL_STORAGE");
         } else {
+            Log.d("dd1","have  WRITE_EXTERNAL_STORAGE");
             byte[] data = null;
             List<String> allFiles = null;
             if (allFiles != null) {
@@ -3648,11 +3656,17 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
                 }
             }
             if (data == null || data.length == 0) {
-                data = FileUtils.readAssetsLine("A27CAYC_S1(assist)俄语_master.asc", MainActivity.this);
+                data = FileUtils.readAssetsLine("upgrader1.asc", MainActivity.this);
 //                data = FileUtils.readAssetsLine("A27CAYC_S1(Ecobank)_master.asc", MainActivity.this);
             }
+            if (data == null || data.length == 0) {
+                Log.d("dd1","   readAssetsLine(\"upgrader1.asc\",  error ");
+                Toast.makeText(MainActivity.this, "   readAssetsLine(\"upgrader1.asc\",  error ", Toast.LENGTH_LONG).show();
+                return;
+            }
+
             Log.w("blueTootchAddress","blueTootchAddress=="+blueTootchAddress);
-            int a = pos.updatePosFirmware(data, blueTootchAddress);
+            int a = pos.updatePosFirmware(data, "");
             if (a == -1) {
 
 //                isUpdateFw = false;
@@ -3664,6 +3678,49 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
         }
     }
 
+    public void updateFirmware2() {
+        if (ActivityCompat.checkSelfPermission(MainActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_WRITE_EXTERNAL_STORAGE);
+            Log.d("dd1","not WRITE_EXTERNAL_STORAGE");
+        } else {
+            Log.d("dd1","have  WRITE_EXTERNAL_STORAGE");
+            byte[] data = null;
+            List<String> allFiles = null;
+            if (allFiles != null) {
+                for (String fileName : allFiles) {
+                    if (!TextUtils.isEmpty(fileName)) {
+                        if (fileName.toUpperCase().endsWith(".asc".toUpperCase())) {
+                            data = FileUtils.readLine(fileName);
+                            Toast.makeText(MainActivity.this, "Upgrade package path:" +
+                                    Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "dspread" + File.separator + fileName, Toast.LENGTH_SHORT).show();
+                            break;
+                        }
+                    }
+                }
+            }
+            if (data == null || data.length == 0) {
+                data = FileUtils.readAssetsLine("upgrader_debug.asc", MainActivity.this);
+//                data = FileUtils.readAssetsLine("A27CAYC_S1(Ecobank)_master.asc", MainActivity.this);
+            }
+            if (data == null || data.length == 0) {
+                Log.d("dd1","   readAssetsLine(\"upgrader1.asc\",  error ");
+                Toast.makeText(MainActivity.this, "   readAssetsLine(\"upgrader1.asc\",  error ", Toast.LENGTH_LONG).show();
+                return;
+            }
+
+            Log.w("blueTootchAddress","blueTootchAddress=="+blueTootchAddress);
+            int a = pos.updatePosFirmware(data, "");
+            if (a == -1) {
+
+//                isUpdateFw = false;
+                Toast.makeText(MainActivity.this, "please keep the device charging", Toast.LENGTH_LONG).show();
+                return;
+            }
+            updateThread = new UpdateThread();
+            updateThread.start();
+        }
+    }
     /*---------------------------------------------*/
 
     private static final String FILENAME = "dsp_axdd";

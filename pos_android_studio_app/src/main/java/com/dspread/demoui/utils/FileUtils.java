@@ -70,6 +70,10 @@ public class FileUtils {
             android.content.ContextWrapper contextWrapper = new ContextWrapper(context);
             AssetManager assetManager = contextWrapper.getAssets();
             InputStream inputStream = assetManager.open(fileName);
+            if(inputStream == null )
+            {
+                return null;
+            }
             byte[] data = new byte[512];
             int current = 0;
             while ((current = inputStream.read(data, 0, data.length)) != -1) {
