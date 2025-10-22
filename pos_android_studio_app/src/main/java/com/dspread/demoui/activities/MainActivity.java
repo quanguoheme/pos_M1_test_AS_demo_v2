@@ -60,9 +60,6 @@ import com.dspread.demoui.USBClass;
 //import com.dspread.demoui.injeckkey.Poskeys;
 //import com.dspread.demoui.injeckkey.TDES;
 //import com.dspread.demoui.injeckkey.TMKKey;
-import com.dspread.demoui.injeckkey.Envelope;
-import com.dspread.demoui.injeckkey.Poskeys;
-import com.dspread.demoui.injeckkey.TMKKey;
 import com.dspread.demoui.utils.DES;
 import com.dspread.demoui.utils.DUKPK2009_CBC;
 import com.dspread.demoui.utils.DUKPT_AES_GCM;
@@ -3643,24 +3640,13 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
             Log.d("dd1","have  WRITE_EXTERNAL_STORAGE");
             byte[] data = null;
             List<String> allFiles = null;
-            if (allFiles != null) {
-                for (String fileName : allFiles) {
-                    if (!TextUtils.isEmpty(fileName)) {
-                        if (fileName.toUpperCase().endsWith(".asc".toUpperCase())) {
-                            data = FileUtils.readLine(fileName);
-                            Toast.makeText(MainActivity.this, "Upgrade package path:" +
-                                    Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "dspread" + File.separator + fileName, Toast.LENGTH_SHORT).show();
-                            break;
-                        }
-                    }
-                }
-            }
+
             if (data == null || data.length == 0) {
-                data = FileUtils.readAssetsLine("upgrader1.asc", MainActivity.this);
+                data = FileUtils.readAssetsLine("a2_release.asc", MainActivity.this);
 //                data = FileUtils.readAssetsLine("A27CAYC_S1(Ecobank)_master.asc", MainActivity.this);
             }
             if (data == null || data.length == 0) {
-                Log.d("dd1","   readAssetsLine(\"upgrader1.asc\",  error ");
+                Log.d("dd1","   readAssetsLine(\"a2_release.asc\",  error ");
                 Toast.makeText(MainActivity.this, "   readAssetsLine(\"upgrader1.asc\",  error ", Toast.LENGTH_LONG).show();
                 return;
             }
@@ -3670,7 +3656,7 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
             if (a == -1) {
 
 //                isUpdateFw = false;
-                Toast.makeText(MainActivity.this, "please keep the device charging", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, " a2_release.asc please keep the device charging", Toast.LENGTH_LONG).show();
                 return;
             }
             updateThread = new UpdateThread();
@@ -3684,28 +3670,24 @@ public class MainActivity extends BaseActivity implements ShowGuideView.onGuideV
             ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_WRITE_EXTERNAL_STORAGE);
             Log.d("dd1","not WRITE_EXTERNAL_STORAGE");
         } else {
+            Toast.makeText(MainActivity.this, "  updating_debug", Toast.LENGTH_LONG).show();
+
             Log.d("dd1","have  WRITE_EXTERNAL_STORAGE");
             byte[] data = null;
-            List<String> allFiles = null;
-            if (allFiles != null) {
-                for (String fileName : allFiles) {
-                    if (!TextUtils.isEmpty(fileName)) {
-                        if (fileName.toUpperCase().endsWith(".asc".toUpperCase())) {
-                            data = FileUtils.readLine(fileName);
-                            Toast.makeText(MainActivity.this, "Upgrade package path:" +
-                                    Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "dspread" + File.separator + fileName, Toast.LENGTH_SHORT).show();
-                            break;
-                        }
-                    }
+
+            if (data == null || data.length == 0) {
+                try {
+                    data = FileUtils.readAssetsLine("a1_debug.asc", MainActivity.this);
+                }catch (Exception e)
+                {
+                    e.printStackTrace();
                 }
+                //data = FileUtils.readAssetsLine("A27CAYC_S1(Ecobank)_master.asc", MainActivity.this);
             }
             if (data == null || data.length == 0) {
-                data = FileUtils.readAssetsLine("upgrader_debug.asc", MainActivity.this);
-//                data = FileUtils.readAssetsLine("A27CAYC_S1(Ecobank)_master.asc", MainActivity.this);
-            }
-            if (data == null || data.length == 0) {
-                Log.d("dd1","   readAssetsLine(\"upgrader1.asc\",  error ");
-                Toast.makeText(MainActivity.this, "   readAssetsLine(\"upgrader1.asc\",  error ", Toast.LENGTH_LONG).show();
+               // data = FileUtils.readAssetsLine("upgrader1_debug.asc", MainActivity.this);
+                Log.d("dd1","   readAssetsLine(\"updating_debug.asc\",  error ");
+                Toast.makeText(MainActivity.this, "   readAssetsLine(\"upgrader1_debug.asc\",  error ", Toast.LENGTH_LONG).show();
                 return;
             }
 
